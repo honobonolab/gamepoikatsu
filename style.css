@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7f3e8;
+  color: #243528;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.site-header { background: #1e4d3b; }
+.header-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; color: #f7f3e8; text-decoration: none; font-weight: bold; font-size: 20px; }
+.logo { flex: none; }
+.nav a { color: #f7f3e8; text-decoration: none; margin-left: 16px; font-size: 15px; }
+.nav a:hover { text-decoration: underline; }
+main { padding: 24px 16px 40px; }
+h1 { font-size: 27px; line-height: 1.4; color: #1e4d3b; border-bottom: 3px solid #e9a820; padding-bottom: 8px; }
+h2 { font-size: 21px; color: #1e4d3b; margin-top: 36px; border-left: 6px solid #e9a820; padding-left: 10px; }
+.lead { font-size: 18px; }
+a { color: #1e6b4a; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; background: #fffdf6; }
+th, td { border: 1px solid #c9c2ab; padding: 9px 10px; text-align: left; vertical-align: top; font-size: 15.5px; }
+thead th { background: #1e4d3b; color: #f7f3e8; }
+tbody th { background: #ece5cf; white-space: nowrap; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { min-width: 620px; }
+.note { background: #efe9d6; border: 1px solid #d8cf9f; padding: 10px 14px; font-size: 15px; }
+.btn {
+  display: inline-block; background: #1e4d3b; color: #f7f3e8; text-decoration: none;
+  padding: 11px 20px; border-radius: 6px; font-weight: bold; margin: 4px 0;
+}
+.btn:hover { background: #27634d; }
+.game-list li { margin-bottom: 14px; }
+.site-footer { background: #24483a; color: #e8e2cd; font-size: 13.5px; padding: 20px 0 28px; margin-top: 20px; }
+.site-footer a { color: #f2c14e; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 23px; }
+  .nav a { margin-left: 10px; }
+}
