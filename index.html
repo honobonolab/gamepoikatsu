@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ゲームポイ活の案件比較｜ゲームポイ活ナビ</title>
-<meta name="description" content="ゲームポイ活の案件をタイトルごとに比較。ポイントサイトごとの最大ポイント・期限・条件を、公式案件ページの内容をもとに整理しました。">
+<title>ゲームポイ活の実質利益計算・案件比較｜ゲームポイ活ナビ</title>
+<meta name="description" content="ゲームポイ活の無料・課金ポイントと費用から実質受取額を計算。5タイトルの案件条件・期限も比較できます。">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://gamepoikatsu.com/">
 </head>
 <body>
 <header class="site-header">
@@ -28,6 +29,53 @@
 <p class="lead">同じゲームでも、どのポイントサイトを経由するかで、もらえるポイントが2倍以上違うこともあります。このサイトでは、タイトルごとに各サイトの案件条件を並べて比べられるようにしました。</p>
 <p>掲載しているのは、各ポイントサイトの公式案件ページで確認した条件です。実際にプレイした感想を書くページではありません。「最大で何ポイントか」だけでなく、期限と、達成条件の中に課金ステップが含まれているかどうかまで確認してから選んでください。</p>
 
+<section id="net-points" aria-labelledby="net-points-heading">
+<h2 id="net-points-heading">ゲームポイ活の実質利益計算機</h2>
+<p>無料プレイで獲得予定のポイントと、課金で追加されるポイントを分け、課金額を差し引いた受取額の目安を計算できます。案件ページの条件とポイント交換レートを確かめてから入力してください。</p>
+<style>
+#net-points{border:1px solid #d9d9d9;padding:1rem;border-radius:10px;scroll-margin-top:16px;box-sizing:border-box}
+#net-points label{display:block;font-weight:bold;margin:.6rem 0}
+#net-points input{display:block;width:100%;max-width:24rem;box-sizing:border-box;margin:.25rem 0;padding:.55rem;border:1px solid #777;border-radius:5px;font:inherit;background:white;color:#222}
+#net-result{display:grid;gap:.35rem;margin:1rem 0;padding:.7rem;background:#faf7ea;border-radius:6px; overflow-wrap:anywhere}
+#net-result strong{font-variant-numeric:tabular-nums}
+#net-error{color:#9b2020}
+</style>
+<form id="net-form">
+<label for="net-free">無料プレイ分（pt）<input id="net-free" type="number" min="0" max="100000000" step="1" value="10000" required inputmode="numeric"></label>
+<label for="net-extra">課金で増える分（pt）<input id="net-extra" type="number" min="0" max="100000000" step="1" value="2000" required inputmode="numeric"></label>
+<label for="net-rate">1円に必要なポイント（pt）<input id="net-rate" type="number" min="1" max="100000000" step="1" value="1" required inputmode="numeric"></label>
+<label for="net-cost">課金額（円）<input id="net-cost" type="number" min="0" max="100000000" step="1" value="3000" required inputmode="numeric"></label>
+<p class="note">初期値は仮の例です。1pt＝1円なら1、10pt＝1円なら10を入力します。</p>
+<button class="btn" type="submit">計算する</button>
+<p id="net-error" role="alert" hidden>数値を確認してください。円に必要なポイントは1以上、すべて整数で入力してください。</p>
+</form>
+<div id="net-result" aria-live="polite" hidden>
+<div>無料だけの受取額：<strong id="net-free-result"></strong></div>
+<div>課金も含めた実質額：<strong id="net-total-result"></strong></div>
+<div>無料だけの場合との差：<strong id="net-difference"></strong></div>
+<p id="net-warning"></p>
+</div>
+<p class="note">（無料分＋課金追加分）÷1円に必要なpt－課金額。ポイントがすべて付与された場合の試算で、受取や利益を保証しません。交換手数料・交換最低額・失効・未達・税金などは含みません。追加課金を勧めるものではありません。端数は小数第2位までの概算です。</p>
+<noscript>計算機の利用にはJavaScriptが必要です。上の式でも計算できます。</noscript>
+</section>
+<script>
+(function(){
+const form=document.getElementById('net-form'),error=document.getElementById('net-error'),result=document.getElementById('net-result');
+function out(id,value){document.getElementById(id).textContent=value.toLocaleString('ja-JP',{maximumFractionDigits:2})+'円';}
+function calculate(){
+ const values=['net-free','net-extra','net-rate','net-cost'].map(id=>document.getElementById(id).valueAsNumber);
+ const [f,e,r,c]=values;
+ if(!values.every(v=>Number.isSafeInteger(v)&&v>=0&&v<=100000000)||r<1){error.hidden=false;result.hidden=true;return;}
+ error.hidden=true;result.hidden=false;
+ const a=f/r,b=(f+e)/r-c,d=e/r-c;
+ out('net-free-result',a);out('net-total-result',b);out('net-difference',d);
+ document.getElementById('net-warning').textContent=d<0?'課金で増えるポイントを差し引いても、無料だけの場合より受取額が少なくなります。':d===0?'課金の追加分と費用が同じです。':'全条件を達成できた場合の計算結果です。無理な課金は避け、付与条件を確認してください。';
+}
+form.addEventListener('submit',event=>{event.preventDefault();calculate();});
+form.addEventListener('input',calculate);
+calculate();
+})();
+</script>
 <h2>今月の対象タイトル（2026年12月13日確認）</h2>
 <ul class="game-list">
 <li><a href="games/kinoko.html">キノコ伝説：勇者と魔法のランプ</a><br>ワラウ iOSで最大8,700pt（課金ステップを含む）／インストール日から45日以内</li>
